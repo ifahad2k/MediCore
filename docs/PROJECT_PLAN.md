@@ -1,81 +1,70 @@
 # Project plan
 
-## Project summary
+## Summary
 
-MediCore is a terminal-based hospital management system for a four-person university team project in SPL I. The planned work period is 14 weeks. The supervisor is Sabrina Islam. The system is for a classroom demonstration using fictional data only.
+MediCore is a terminal-based hospital management system for our four-person SPL I project (14 weeks, supervisor: Sabrina Islam), stored in PostgreSQL and demonstrated using fictional data only.
 
-## Proposal stack change
-
-The proposal PDF listed C#/.NET with Npgsql, Dapper, Spectre.Console, BCrypt, and xUnit. This repository plans to use Java instead: pick the JDK version in Week 1, Maven is recommended, PostgreSQL JDBC for database access, JLine 3 or Lanterna or Scanner for the terminal interface, jBCrypt for password hashing, JUnit 5 for tests, and draw.io for diagrams. The team still needs to confirm this change with Sabrina Islam before implementation.
+The proposal PDF listed C#/.NET (`Npgsql`, `Dapper`, `Spectre.Console`, `BCrypt`, `xUnit`). We plan to use Java instead; confirm this change with Sabrina Islam before implementation starts.
 
 ## Scope
 
-The planned system supports patient registration, emergency case intake, bed and admission tracking, doctor schedules and appointments, visit records and prescriptions, lab orders and results, invoices and payments, and role-based accounts. Staff use a terminal menu. The system stores information in PostgreSQL and supports a classroom demonstration with fictional data.
+Version 1 covers the six core modules: patient registration, emergency cases and beds/admissions, doctor scheduling and appointments, visit records and prescriptions, laboratory orders and results, billing/payments/receipts, and access/administration (staff roles, basic admin reports, and a limited patient terminal menu). Everything runs in the terminal backed by PostgreSQL, with fictional demo data and unit plus integration tests.
 
 ## Out of scope
 
 - AI diagnosis
-- Automatic medical urgency decisions
+- Automatic medical urgency or treatment decisions
 - Real online payments
-- Insurance processing
+- Insurance claims
 - Ambulance tracking
 - Public web portal
-- Use with real patient or credential data
 
 ## Stakeholders
 
-| Stakeholder | Planned use |
+| Stakeholder | Main need |
 | --- | --- |
-| Receptionist | Register patients, manage appointments, and check admissions |
-| Doctor | Review appointments and record visits and prescriptions |
-| Nurse / triage | Record intake details and help staff manage emergency cases |
-| Lab technician | Process lab orders and enter results |
-| Cashier | Prepare invoices and record demo payments |
-| Admin | Manage accounts, roles, and basic system setup |
-| Patient | Represented in the system as a person with registration and care records; no public portal is planned |
+| Receptionist | Register and find patients; book, change, and cancel appointments |
+| Doctor | View past visit details; add notes, prescriptions, and lab requests |
+| Nurse / triage staff | Record staff-assigned emergency priority; check bed availability; record admissions and discharges |
+| Lab technician | View pending test requests; enter and confirm results |
+| Cashier | Prepare bills from services and tests; record payments; print receipts |
+| Admin | Manage staff accounts, roles, permissions, and basic reports |
+| Patient | Book a visit and view own appointments and profile from a limited terminal menu |
 
 ## Planned Java stack
 
 | Area | Planned choice |
 | --- | --- |
-| Language and runtime | Java; choose JDK version in Week 1 |
-| Build | Maven recommended; no build file until the team confirms setup |
+| Language and runtime | Java; agree on one JDK version in Week 1 |
+| Build | Maven recommended (add wrapper in Week 1) |
 | Database | PostgreSQL |
 | Database access | PostgreSQL JDBC with parameterized statements |
-| Terminal interface | Compare JLine 3, Lanterna, or plain Scanner in Week 1 |
+| Terminal interface | Pick JLine 3, Lanterna, or plain Scanner in Week 1 |
 | Password hashing | jBCrypt |
 | Tests | JUnit 5 |
 | Diagrams | draw.io |
 
 ## Fourteen-week timeline
 
-Tracks A-D are described in `WORK_DISTRIBUTION.md`. Tracks work in parallel after shared interfaces and database setup are agreed.
+This follows Proposal Section 12, with Tracks A-D (see `WORK_DISTRIBUTION.md`) working in parallel once shared interfaces and tables are agreed.
 
-| Week | Track A: Access and shared setup | Track B: Patient and beds | Track C: Scheduling and records | Track D: Laboratory and billing | Checkpoint |
+| Weeks | Proposal milestone | Track A: Access and shared setup | Track B: Patient and beds | Track C: Scheduling and records | Track D: Lab and billing |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Agree Java setup, JDK choice, repository rules, and service contracts | Review patient and admission needs | Review schedule and record needs | Review lab and billing needs | Confirm proposal stack change with Sabrina Islam |
-| 2 | Define shared configuration, account, and role design | Define patient, emergency, bed, and admission design | Define doctor, appointment, visit, and prescription design | Define lab and invoice design | Requirements and design review |
-| 3 | Prepare common setup and access migration plan | Prepare patient migration and fictional seed plan | Prepare clinical migration plan | Prepare lab/billing migration plan | Review schema ownership |
-| 4 | Build shared service and permission boundaries | Implement patient registration and search | Implement doctor and appointment service design | Implement lab order and invoice service design | Unit-test plans reviewed |
-| 5 | Implement account and role service | Implement emergency cases and bed status | Implement visit records and prescriptions | Implement lab results and payment behavior | Cross-track API review |
-| 6 | Integrate authentication with terminal flow | Test patient and admission cases | Test scheduling and record cases | Test lab and billing cases | Module checkpoint and integration demo |
-| 7 | Review authorization and shared error handling | Connect patient flows to shared services | Connect appointments to patient services | Connect lab orders to records services | Integration checkpoint |
-| 8 | Support integration fixes | Validate admission transitions | Validate appointment and record flows | Validate lab and billing workflows | End-to-end test pass |
-| 9 | Review access edge cases | Improve patient and bed validation | Improve schedule conflict handling | Improve invoice/payment validation | Stabilization review |
-| 10 | Help run regression tests | Verify patient scenarios | Verify clinical scenarios | Verify lab and billing scenarios | Feature-complete checkpoint |
-| 11 | Fix defects and review permissions | Fix defects and update docs | Fix defects and update docs | Fix defects and update docs | Demo script draft |
-| 12 | Review security and demo configuration | Test fictional patient scenarios | Test appointment and visit scenarios | Test lab and cashier scenarios | Demo readiness checkpoint |
-| 13 | Support final integration and rehearsal | Rehearse reception/admission flow | Rehearse doctor flow | Rehearse lab/cashier flow | Final review and fixes |
-| 14 | Tag release candidate and present setup | Present patient and bed work | Present scheduling and records | Present laboratory and billing | Final classroom demonstration |
+| 1-2 | Agree requirements, classes, tables, repo, DB, and login (M6 starts) | Repo/build setup, DB config, shared interfaces, login and BCrypt, V01x tables | ER diagram, patient/emergency/bed/admission design, V02x tables | Doctor/appointment/visit/prescription design, V03x tables | Lab/invoice/payment design, V04x tables |
+| 3-4 | Patient registration, doctor schedules, booking and conflict checks (M1, M2) | Permission checks, session context, terminal menu router | Patient registration, unique patient code, search/update, tests | Doctor schedules, book/change/cancel appointments, overlap checks | Lab test catalog, order creation interface for Track C, tests |
+| 5-6 | Emergency queue, beds, admission, doctor notes, and prescriptions (M1, M3) | Staff account CLI, limited patient menu shell, M1 milestone check | Priority and arrival-time queue, bed list, admit/discharge transactions | Visit records, basic history, prescriptions, doctor-only edit check | Pending worklist, result entry and confirmation |
+| 7-8 | Lab requests, worklist, results, and links to visit records (M4) | Basic admin reports using read-only summaries | Patient profile lookup for self-service, fictional seeds | Connect doctor lab request menu to lab service | Finish lab link to visit records; start invoice model |
+| 9-10 | Invoices, payments, receipts; finish roles and basic reports (M5, M6) | Finish role/permission management and basic admin reports | Edge-case fixes (occupied bed discharge, duplicate patient warning) | Edge-case fixes (reschedule/cancel, history display) | Finish invoices, partial/full payments, balances, and receipts |
+| 11-12 | Connect all 6 modules; test full journeys and invalid inputs | Use Case C tests, permission audit, CI checks | Use Case B tests, priority tie-breaking tests | Use Case A clinical tests | Use Case A lab and billing tests, payment limit tests |
+| 13-14 | Fix remaining bugs, sample data, docs, report, and presentation | Final integration, README/report assembly, demo script | Final patient/emergency seeds and demo walkthrough | Final clinical seeds and demo walkthrough | Final lab/billing seeds and demo walkthrough |
 
 ## Main risks
 
 | Risk | Response |
 | --- | --- |
-| Supervisor has not approved the change from the proposal's C# stack to Java | Ask Sabrina Islam for confirmation before implementation and record the decision |
-| Shared schema or interfaces change late | Agree contracts early, use migration ownership ranges, and review cross-track changes |
-| Tracks build against unfinished modules | Use stubs or agreed service interfaces, then follow the build order in `WORK_DISTRIBUTION.md` |
-| Appointment, admission, or payment edge cases are missed | Define database constraints and focused service tests before integration |
-| Real-looking demo data is mistaken for real patient data | Use clearly fictional records and avoid copying real details |
-| The project scope grows beyond 14 weeks | Keep the out-of-scope list visible and prioritize the classroom workflows |
-| Team members make overlapping changes | Keep pull requests focused and follow folder ownership and review rotation |
+| Supervisor has not approved C#/.NET to Java switch | Confirm with Sabrina Islam in Week 1 and update proposal Sections 5, 11, and 14 if required |
+| Different JDK or PostgreSQL versions across laptops | Pick one JDK and PostgreSQL major version in Week 1 and document them |
+| Late schema or interface changes block other tracks | Freeze V01x-V04x tables and service interfaces early; review cross-track edits together |
+| Appointment, admission, or payment edge cases missed | Pair service checks with PostgreSQL constraints and unit tests |
+| Slow start in shared setup delays Tracks B-D | Track A shares interfaces early so other tracks can test against simple fakes |
+| Too much time spent on terminal styling | Keep menus plain first; polish formatting only after core modules work |

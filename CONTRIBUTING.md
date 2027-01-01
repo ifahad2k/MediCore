@@ -1,25 +1,23 @@
 # Contributing
 
-This is a four-person SPL I project. Coordinate changes in your assigned track folders and use a pull request for shared work.
+This is a four-person SPL I project. Work inside your assigned track folders and use pull requests for changes to `develop`.
 
 ## Before coding
 
-The proposal PDF listed C#/.NET with Npgsql, Dapper, Spectre.Console, BCrypt, and xUnit. This repository plans to use Java: choose the JDK version in Week 1, Maven is recommended, and the planned libraries are PostgreSQL JDBC, JLine 3 or Lanterna or Scanner, jBCrypt, JUnit 5, and draw.io. Confirm this change with Sabrina Islam before implementation.
-
-Do not add Java code, SQL scripts, or Maven/Gradle build files until the project setup is agreed by the team and supervisor.
+Confirm the Java stack change and Week 1 setup choices (JDK version, build tool, terminal library) described in `README.md` before adding Java code, SQL scripts, or build files.
 
 ## Ownership
 
-Check `.github/CODEOWNERS` and `docs/WORK_DISTRIBUTION.md` before changing files. Ask the relevant track owner before editing that track's implementation or database area. All tracks share `docs/` and `src/test/java/com/medicore/integration/`. Track A coordinates `.github/` and root files.
+Check `.github/CODEOWNERS` and `docs/WORK_DISTRIBUTION.md` before changing files. Ask the owning track before editing another module's code or migration range. All tracks share `docs/` and `src/test/java/com/medicore/integration/`. Track A coordinates `.github/` and root files.
 
 ## Branches and pull requests
 
-Use the branch naming and commit format in `docs/GIT_WORKFLOW.md`. Open pull requests against `develop`, use the pull request template, and request reviews from the assigned review partner. Keep each pull request focused and explain any migration ordering.
+Follow the branch naming and commit format in `docs/GIT_WORKFLOW.md`. Open pull requests against `develop`, fill out the PR template, and request review from the next track in the rotation (plus the owning track if you edited another track's folder). Keep each PR focused on one task and note any migration ordering.
 
 ## Data and security
 
-Use fictional names and data only. Do not commit credentials, local environment files, database dumps, or real patient information. Database access must use parameterized SQL. Passwords must be stored as BCrypt hashes. Services must enforce permissions; a hidden terminal menu option is not an access check.
+Use fictional names and contact values everywhere. Never commit `.env`, passwords, database dumps, or real patient details. Use parameterized SQL and BCrypt password hashes. Check permissions inside service classes rather than relying only on hidden terminal menus.
 
 ## Tests and docs
 
-Add focused tests for behavior you change. Update the related documentation or diagrams when the design, workflow, or user-facing behavior changes. List the tests run in the pull request.
+Add tests for the behavior and bad inputs you handle. Update related docs or draw.io diagrams when tables, service interfaces, or workflows change, and list the tests you ran in the PR.

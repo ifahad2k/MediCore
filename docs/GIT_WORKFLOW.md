@@ -2,50 +2,38 @@
 
 ## Branches
 
-- `main` contains reviewed, demonstration-ready work.
-- `develop` is the integration branch for the team.
-- `feat/<module>-<topic>` is for feature work.
-- `fix/<module>-<topic>` is for bug fixes.
-- `docs/<topic>` is for documentation.
-- `chore/<topic>` is for maintenance.
-- `test/<module>-<topic>` is for test work.
+- `main`: reviewed, demo-ready work at milestone checkpoints.
+- `develop`: daily integration branch.
+- Short-lived task branches from `develop`: `feat/<module>-<topic>`, `fix/<module>-<topic>`, `docs/<topic>`, `chore/<topic>`, `test/<module>-<topic>`.
 
-Create short-lived branches from `develop` and open pull requests back to `develop`. Squash-merge reviewed feature pull requests into `develop`. When a checkpoint is ready, merge `develop` into `main` with a merge commit.
+Open pull requests back into `develop`. Squash-merge feature PRs into `develop`, and merge `develop` into `main` with a regular merge commit at milestone checkpoints.
 
 ## Commits
 
-Use this format:
+Format: `<type>(<scope>): <summary>`
 
-```text
-<type>(<scope>): <summary>
-```
-
-Examples: `feat(patient): add admission workflow`, `test(billing): cover payment limit`, and `docs(plan): update week 6 checkpoint`. Keep summaries short and describe the change.
+Examples: `feat(patient): add priority queue sorting`, `test(billing): cover payment limit`, `docs(plan): update week 6 checkpoint`.
 
 ## Pull requests and reviews
 
-Use the pull request template. Keep a pull request focused on one task or closely related change. Request the code owner and the next reviewer in the A-to-B-to-C-to-D-to-A rotation. Explain schema changes and migration order. Do not merge until required checks and reviews pass.
+Fill out the PR template, keep each PR focused on one task, and note any migration order. Request the next reviewer in the A-to-B-to-C-to-D-to-A rotation, plus the owning track when changing files outside your track. Do not merge until required reviews pass (and required CI checks once CI is set up).
 
 ## Conflict prevention
 
-- Work only in your assigned folders unless the other owner agrees.
-- Avoid having two tracks edit the same migration or shared interface at once.
-- Agree service interfaces and shared DTOs before parallel implementation.
-- Keep branches current with `develop` and resolve conflicts in the feature branch.
-- Do not change migrations that teammates may already have applied; add a forward migration.
-- Coordinate changes to docs and integration tests because they are shared.
-- Tell the team before changing root files or `.github/` settings; Track A coordinates those changes.
+- Work inside your assigned folders unless the owning track agrees.
+- Never edit migrations teammates may have already applied; add a new forward migration.
+- Agree on service interfaces and shared data records before coding in parallel.
+- Keep feature branches up to date with `develop` and resolve conflicts on your branch.
+- Tell the team before editing root files or `.github/` (Track A coordinates these).
 
 ## Project board
 
-Use a project board with these five columns:
-
 | Column | Meaning |
 | --- | --- |
-| To Do | Accepted task not yet prepared |
-| Ready | Task has an owner and clear acceptance checks |
-| In Progress | Work is active on a branch |
+| To Do | Planned task not yet ready |
+| Ready | Task has an owner and clear done checks |
+| In Progress | Active work on a branch |
 | In Review | Pull request is open |
-| Done | Change is merged and verified |
+| Done | Merged and verified |
 
-Move each task as work changes state. Add a module or track label to help filter the board.
+Use module (`M1`-`M6`, `Shared`) and track (`Track-A` to `Track-D`) labels to filter the board.

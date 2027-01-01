@@ -1,11 +1,11 @@
 # Diagrams checklist
 
-Create and maintain these five draw.io diagrams. Save editable `.drawio` sources in this folder and use fictional example labels only.
+Save editable `.drawio` files for these five diagrams here (export `.png` or `.svg` only when needed for the report or slides):
 
 - [ ] Module and service layout
-- [ ] Use Case A: reception and admission
-- [ ] Use Case B: doctor visit
-- [ ] Use Case C: laboratory and cashier
+- [ ] Use Case A: regular appointment through lab and billing
+- [ ] Use Case B: emergency admission (priority queue, beds, admit/discharge)
+- [ ] Use Case C: access control and patient terminal booking
 - [ ] Database entity relationship diagram
 
-Keep the diagrams consistent with `ARCHITECTURE.md` and `DATABASE_DESIGN.md`. Export images only when needed for a report or presentation. Do not include real patient information or credentials.
+Keep them in sync with `ARCHITECTURE.md` and `DATABASE_DESIGN.md`.

@@ -8,14 +8,12 @@
 
 ## Checks
 
-- [ ] I stayed within my assigned folders, or coordinated shared changes with the owners.
-- [ ] I call another module through its service interface instead of reading or changing its tables directly.
-- [ ] Permission checks happen in services, not only in the terminal interface.
-- [ ] Database queries use parameters; passwords are handled with BCrypt.
-- [ ] No secrets, real credentials, or real patient data are included.
-- [ ] I used fictional data only.
-- [ ] I added or updated relevant tests.
-- [ ] I updated relevant documentation and diagrams.
+- [ ] I stayed within my assigned folders, or agreed shared changes with the owning track.
+- [ ] Other modules are called through service interfaces, without querying or changing their tables directly.
+- [ ] Permission checks run in services, not only in terminal menus.
+- [ ] SQL queries use parameters, passwords use BCrypt, and no real credentials or patient data are included (fictional data only).
+- [ ] Relevant tests were added or updated.
+- [ ] Related docs or diagrams were updated if needed.
 
 ## Test evidence
 
@@ -23,4 +21,4 @@
 
 ## Notes for reviewers
 
-<!-- Include migration order, setup changes, or review guidance if needed. -->
+<!-- Mention migration order, setup changes, or anything else reviewers should check. -->
