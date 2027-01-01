@@ -1,0 +1,41 @@
+# Java and build output
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+
+# IDE and editor files
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+*.swp
+*.swo
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local.properties
+local.properties
+
+# Database exports and local data
+*.sql.gz
+*.dump
+*.backup
+*.db
+*.sqlite
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# draw.io temporary and backup files
+*.drawio.bkp
+*.drawio.dtmp
+*.drawio~
