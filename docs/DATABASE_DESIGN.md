@@ -4,7 +4,7 @@ This is a schema plan, not runnable SQL. No `.sql` files are included yet. All s
 
 ## Migration ownership and order
 
-Use forward-only migrations with increasing version numbers. Do not edit a migration after teammates apply it; add a new migration instead.
+Use new migrations only, with increasing version numbers. Do not edit a migration after teammates apply it; add a new migration instead.
 
 | Range | Owner | Area |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Use forward-only migrations with increasing version numbers. Do not edit a migra
 | V030-V039 | Track C | Doctors, schedules, appointments, visit records, and prescriptions |
 | V040-V049 | Track D | Lab catalog/orders/results, invoices, invoice items, and payments |
 
-Coordinate any cross-area foreign key with the owner of the referenced table.
+Coordinate any foreign key to another track's table with its owner.
 
 ## Entity relationships
 
