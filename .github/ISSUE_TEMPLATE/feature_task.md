@@ -1,6 +1,6 @@
 ---
 name: Feature task
-about: Plan one project feature or implementation task
+about: Plan one module or setup task
 title: "[M?] "
 labels: enhancement
 assignees: ""
@@ -8,7 +8,7 @@ assignees: ""
 
 ## Goal
 
-What should be possible when this task is complete?
+What should work when this task is done?
 
 ## Track and module
 
@@ -19,14 +19,10 @@ Module:
 
 - [ ]
 
-## Acceptance checks
+## Done when
 
 - [ ]
 
-## Tests and documentation
+## Tests and docs
 
-Describe the tests and documentation this task needs.
-
-## Data
-
-Confirm that this task uses fictional data only and does not add real credentials.
+Note what tests or doc updates are needed.

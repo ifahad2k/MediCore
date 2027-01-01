@@ -1,14 +1,7 @@
-# Track A coordinates shared setup, GitHub files, and root files.
+# Track A owns root files and .github/ by default.
 * @Sameer-Abdullah-1117
-/.github/ @Sameer-Abdullah-1117
-/.gitignore @Sameer-Abdullah-1117
-/.gitattributes @Sameer-Abdullah-1117
-/.editorconfig @Sameer-Abdullah-1117
-/.env.example @Sameer-Abdullah-1117
-/README.md @Sameer-Abdullah-1117
-/CONTRIBUTING.md @Sameer-Abdullah-1117
 
-# Shared planning, diagrams, and integration tests.
+# Shared planning, diagrams, and integration tests (any one owner can approve).
 /docs/ @Sameer-Abdullah-1117 @M-mahfuj321 @Rakib4266 @ifahad2k
 /src/test/java/com/medicore/integration/ @Sameer-Abdullah-1117 @M-mahfuj321 @Rakib4266 @ifahad2k
 
@@ -26,7 +19,7 @@
 /db/migrations/V02x_patient/ @M-mahfuj321
 /db/seeds/02_patient/ @M-mahfuj321
 
-# Track C: scheduling and clinical records.
+# Track C: scheduling and health records.
 /src/main/java/com/medicore/scheduling/ @Rakib4266
 /src/main/java/com/medicore/records/ @Rakib4266
 /src/test/java/com/medicore/scheduling/ @Rakib4266

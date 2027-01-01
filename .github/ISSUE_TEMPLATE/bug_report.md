@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a problem in the classroom demo
+about: Report a problem (use fictional data only, no passwords)
 title: "[bug] "
 labels: bug
 assignees: ""
@@ -8,7 +8,7 @@ assignees: ""
 
 ## What happened?
 
-Describe the problem in direct terms.
+Describe the problem briefly.
 
 ## How to reproduce
 
@@ -25,7 +25,3 @@ What should have happened?
 - Operating system:
 - Java version:
 - PostgreSQL version:
-
-## Data safety
-
-Confirm that the report contains fictional example data only and no passwords or secrets.
