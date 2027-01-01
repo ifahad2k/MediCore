@@ -13,23 +13,23 @@ Four tracks own separate feature areas. All tracks share `docs/` and `src/test/j
 
 - Confirm the Java setup and JDK choice in Week 1.
 - Set up shared config, DB connection/transaction helpers, exceptions, and terminal menu interface.
-- Build login, BCrypt hashing, roles, permissions, and service-level permission checks.
+- Build login, BCrypt hashing, roles, permissions, and permission checks inside services.
 - Build staff account management, basic admin reports (reading summaries from M1-M5), and routing for the limited patient terminal menu.
 - Maintain `app/` startup wiring and shared files.
 - Test valid/invalid login, inactive accounts, role changes, and denied permissions.
 
 ## Track B: patient, emergency, and beds
 
-- Build patient registration, unique patient code, search, update, and optional `user_account_id` link for patient self-service.
+- Build patient registration, unique patient code, search, update, and optional `user_account_id` link for patient login.
 - Build emergency intake with staff-assigned priority and waiting queue ordered by `(priority_level, arrival_time)`.
-- Build bed availability display and transactional admit/discharge workflows for nurse/triage staff (one active admission per bed).
+- Build bed availability display and admit/discharge in one database transaction for nurse/triage staff (one active admission per bed).
 - Own `V02x_patient` migrations and `02_patient` fictional seeds.
 - Test priority sorting and tie-breaking, bed occupancy rules, admission/discharge transactions, and invalid inputs.
 
 ## Track C: scheduling and records
 
 - Build doctor profiles, schedules, and booking/rescheduling/cancelling appointments with overlap rejection.
-- Support patient self-service booking and viewing only the logged-in patient's own appointments.
+- Support patient booking and viewing only the logged-in patient's own appointments.
 - Build visit records, basic history, and prescriptions linked to patients and optional appointments.
 - Block non-doctors (such as Receptionists) from editing visit notes or prescriptions inside the service.
 - Own `V03x_clinical` migrations and `03_clinical` fictional seeds.

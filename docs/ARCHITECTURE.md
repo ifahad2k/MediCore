@@ -64,7 +64,7 @@ Confirm exact method signatures in Week 1 so every track can unit-test with simp
 - `PatientLookupService` (`patient`): verify patient exists, look up summary, map a patient login to `patient_id`.
 - `AppointmentLookupService` (`scheduling`): doctor/appointment checks and consultation fee lookup.
 - `VisitRecordService` (`records`): validate visit ID for lab requests and billing.
-- `LabOrderLookupService` (`laboratory`): create lab orders from doctor visits and expose billable tests.
+- `LabOrderLookupService` (`laboratory`): create lab orders from doctor visits and return billable tests.
 - Summary read methods from M1-M5 (`BedAdmissionSummaryService`, `BillingSummaryService`, etc.) for basic admin reports in M6.
 
 Multi-table updates inside one module (such as admitting a patient and marking a bed occupied, or recording a payment and updating the invoice balance) must run in a single database transaction.
@@ -118,7 +118,7 @@ flowchart TD
     Check -->|No| Reject[Reject login]
     Check -->|Yes| Route[Load role-allowed menu]
     Route --> Admin[Admin: staff accounts, roles, basic reports]
-    Route --> Staff[Staff: role-scoped menus]
+    Route --> Staff[Staff: menus for their role]
     Route --> Patient[Patient: own profile, book visit, own appointments]
     Staff --> Guard[Service checks permission before every action]
     Patient --> Own[Service checks target patient matches logged-in account]
