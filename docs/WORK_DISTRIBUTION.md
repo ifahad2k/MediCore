@@ -4,10 +4,10 @@ Four tracks own feature areas. All tracks share `docs/` and `src/test/java/com/m
 
 | Track | Owner | Folders and module | Module |
 | --- | --- | --- | --- |
-| A | Md Sameer Abdullah (240042107), @M-mahfuj321 | `app/`, `common/`, `access/`, `src/test/java/com/medicore/access/`, `db/migrations/V01x_access/`, `db/seeds/01_access/` | Shared setup; Module 6 Access and Admin |
-| B | Md Mustakim Mahfuj (240042155), @ifahad2k | `patient/`, `src/test/java/com/medicore/patient/`, `db/migrations/V02x_patient/`, `db/seeds/02_patient/` | Module 1 Patient, Emergency and Beds |
-| C | Md. Rakibul Hasan Shuvo (240042108), @Sameer-Abdullah-1117 | `scheduling/`, `records/`, tests under `src/test/java/com/medicore/scheduling/` and `src/test/java/com/medicore/records/`, `db/migrations/V03x_clinical/`, `db/seeds/03_clinical/` | Module 2 Doctor Scheduling and Module 3 Health Records |
-| D | Md. Fahad Rahman (240042123), @Rakib4266 | `laboratory/`, `billing/`, tests under `src/test/java/com/medicore/laboratory/` and `src/test/java/com/medicore/billing/`, `db/migrations/V04x_lab_billing/`, `db/seeds/04_lab_billing/` | Module 4 Laboratory and Module 5 Billing |
+| A | Md Sameer Abdullah (240042107), @Sameer-Abdullah-1117 | `app/`, `common/`, `access/`, `src/test/java/com/medicore/access/`, `db/migrations/V01x_access/`, `db/seeds/01_access/` | Shared setup; Module 6 Access and Admin |
+| B | Md Mustakim Mahfuj (240042155), @M-mahfuj321 | `patient/`, `src/test/java/com/medicore/patient/`, `db/migrations/V02x_patient/`, `db/seeds/02_patient/` | Module 1 Patient, Emergency and Beds |
+| C | Md. Rakibul Hasan Shuvo (240042108), @Rakib4266 | `scheduling/`, `records/`, tests under `src/test/java/com/medicore/scheduling/` and `src/test/java/com/medicore/records/`, `db/migrations/V03x_clinical/`, `db/seeds/03_clinical/` | Module 2 Doctor Scheduling and Module 3 Health Records |
+| D | Md. Fahad Rahman (240042123), @ifahad2k | `laboratory/`, `billing/`, tests under `src/test/java/com/medicore/laboratory/` and `src/test/java/com/medicore/billing/`, `db/migrations/V04x_lab_billing/`, `db/seeds/04_lab_billing/` | Module 4 Laboratory and Module 5 Billing |
 
 ## Track A: shared setup and access
 

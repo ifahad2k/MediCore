@@ -1,43 +1,43 @@
 # Track A coordinates shared setup, GitHub files, and root files.
-* @M-mahfuj321
-/.github/ @M-mahfuj321
-/.gitignore @M-mahfuj321
-/.gitattributes @M-mahfuj321
-/.editorconfig @M-mahfuj321
-/.env.example @M-mahfuj321
-/README.md @M-mahfuj321
-/CONTRIBUTING.md @M-mahfuj321
+* @Sameer-Abdullah-1117
+/.github/ @Sameer-Abdullah-1117
+/.gitignore @Sameer-Abdullah-1117
+/.gitattributes @Sameer-Abdullah-1117
+/.editorconfig @Sameer-Abdullah-1117
+/.env.example @Sameer-Abdullah-1117
+/README.md @Sameer-Abdullah-1117
+/CONTRIBUTING.md @Sameer-Abdullah-1117
 
 # Shared planning, diagrams, and integration tests.
-/docs/ @M-mahfuj321 @ifahad2k @Sameer-Abdullah-1117 @Rakib4266
-/src/test/java/com/medicore/integration/ @M-mahfuj321 @ifahad2k @Sameer-Abdullah-1117 @Rakib4266
+/docs/ @Sameer-Abdullah-1117 @M-mahfuj321 @Rakib4266 @ifahad2k
+/src/test/java/com/medicore/integration/ @Sameer-Abdullah-1117 @M-mahfuj321 @Rakib4266 @ifahad2k
 
 # Track A: shared setup and access/admin.
-/src/main/java/com/medicore/app/ @M-mahfuj321
-/src/main/java/com/medicore/common/ @M-mahfuj321
-/src/main/java/com/medicore/access/ @M-mahfuj321
-/src/test/java/com/medicore/access/ @M-mahfuj321
-/db/migrations/V01x_access/ @M-mahfuj321
-/db/seeds/01_access/ @M-mahfuj321
+/src/main/java/com/medicore/app/ @Sameer-Abdullah-1117
+/src/main/java/com/medicore/common/ @Sameer-Abdullah-1117
+/src/main/java/com/medicore/access/ @Sameer-Abdullah-1117
+/src/test/java/com/medicore/access/ @Sameer-Abdullah-1117
+/db/migrations/V01x_access/ @Sameer-Abdullah-1117
+/db/seeds/01_access/ @Sameer-Abdullah-1117
 
 # Track B: patient, emergency, and beds.
-/src/main/java/com/medicore/patient/ @ifahad2k
-/src/test/java/com/medicore/patient/ @ifahad2k
-/db/migrations/V02x_patient/ @ifahad2k
-/db/seeds/02_patient/ @ifahad2k
+/src/main/java/com/medicore/patient/ @M-mahfuj321
+/src/test/java/com/medicore/patient/ @M-mahfuj321
+/db/migrations/V02x_patient/ @M-mahfuj321
+/db/seeds/02_patient/ @M-mahfuj321
 
 # Track C: scheduling and clinical records.
-/src/main/java/com/medicore/scheduling/ @Sameer-Abdullah-1117
-/src/main/java/com/medicore/records/ @Sameer-Abdullah-1117
-/src/test/java/com/medicore/scheduling/ @Sameer-Abdullah-1117
-/src/test/java/com/medicore/records/ @Sameer-Abdullah-1117
-/db/migrations/V03x_clinical/ @Sameer-Abdullah-1117
-/db/seeds/03_clinical/ @Sameer-Abdullah-1117
+/src/main/java/com/medicore/scheduling/ @Rakib4266
+/src/main/java/com/medicore/records/ @Rakib4266
+/src/test/java/com/medicore/scheduling/ @Rakib4266
+/src/test/java/com/medicore/records/ @Rakib4266
+/db/migrations/V03x_clinical/ @Rakib4266
+/db/seeds/03_clinical/ @Rakib4266
 
 # Track D: laboratory and billing.
-/src/main/java/com/medicore/laboratory/ @Rakib4266
-/src/main/java/com/medicore/billing/ @Rakib4266
-/src/test/java/com/medicore/laboratory/ @Rakib4266
-/src/test/java/com/medicore/billing/ @Rakib4266
-/db/migrations/V04x_lab_billing/ @Rakib4266
-/db/seeds/04_lab_billing/ @Rakib4266
+/src/main/java/com/medicore/laboratory/ @ifahad2k
+/src/main/java/com/medicore/billing/ @ifahad2k
+/src/test/java/com/medicore/laboratory/ @ifahad2k
+/src/test/java/com/medicore/billing/ @ifahad2k
+/db/migrations/V04x_lab_billing/ @ifahad2k
+/db/seeds/04_lab_billing/ @ifahad2k
