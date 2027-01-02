@@ -46,7 +46,7 @@ Version 1 covers the six core modules: patient registration, emergency cases and
 
 ## Fourteen-week timeline
 
-This follows Proposal Section 12, with Tracks A-D (see `WORK_DISTRIBUTION.md`) working in parallel once shared interfaces and tables are agreed. For the 7-day plan to finish the first 50% (Jan 3-9, 2027) and the teacher demo, see `ROADMAP.md`.
+This follows Proposal Section 12, with Tracks A-D (see `WORK_DISTRIBUTION.md`) working in parallel once shared interfaces and tables are agreed. For the plan to finish the first 50% this week and the teacher demo, see `ROADMAP.md`.
 
 | Weeks | Proposal milestone | Track A: Access and shared setup | Track B: Patient and beds | Track C: Scheduling and records | Track D: Lab and billing |
 | --- | --- | --- | --- | --- | --- |
