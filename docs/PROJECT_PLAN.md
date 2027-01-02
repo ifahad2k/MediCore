@@ -39,14 +39,14 @@ Version 1 covers the six core modules: patient registration, emergency cases and
 | Build | Maven recommended (add wrapper in Week 1) |
 | Database | PostgreSQL |
 | Database access | PostgreSQL JDBC with parameterized statements |
-| Terminal interface | Pick JLine 3, Lanterna, or plain Scanner in Week 1 |
+| User interface | Pick JavaFX (recommended) or Swing desktop GUI in Week 1; keep terminal option if needed (confirm with supervisor) |
 | Password hashing | jBCrypt |
 | Tests | JUnit 5 |
 | Diagrams | draw.io |
 
 ## Fourteen-week timeline
 
-This follows Proposal Section 12, with Tracks A-D (see `WORK_DISTRIBUTION.md`) working in parallel once shared interfaces and tables are agreed.
+This follows Proposal Section 12, with Tracks A-D (see `WORK_DISTRIBUTION.md`) working in parallel once shared interfaces and tables are agreed. For the detailed first-half (50%) plan and mid-project teacher demo, see `ROADMAP.md`.
 
 | Weeks | Proposal milestone | Track A: Access and shared setup | Track B: Patient and beds | Track C: Scheduling and records | Track D: Lab and billing |
 | --- | --- | --- | --- | --- | --- |
@@ -67,4 +67,4 @@ This follows Proposal Section 12, with Tracks A-D (see `WORK_DISTRIBUTION.md`) w
 | Late schema or interface changes block other tracks | Freeze V01x-V04x tables and service interfaces early; review edits across tracks together |
 | Appointment, admission, or payment edge cases missed | Pair service checks with PostgreSQL constraints and unit tests |
 | Slow start in shared setup delays Tracks B-D | Track A shares interfaces early so other tracks can test against simple fakes |
-| Too much time spent on terminal styling | Keep menus plain first; polish formatting only after core modules work |
+| Too much time spent on UI styling | Keep screens plain first; adjust styling only after core modules work |
