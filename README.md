@@ -8,7 +8,7 @@ This repo currently holds the plan, architecture notes, collaboration templates,
 
 ## Stack change from the proposal
 
-The proposal PDF listed C#/.NET with Npgsql, Dapper, Spectre.Console, BCrypt, and xUnit. We plan to build it in Java instead (JDK version chosen in Week 1, Maven recommended, PostgreSQL JDBC, JLine 3 or Lanterna or Scanner, jBCrypt, JUnit 5, draw.io). Confirm this change with Sabrina Islam before implementation starts.
+The proposal PDF listed C#/.NET with Npgsql, Dapper, Spectre.Console, BCrypt, and xUnit, plus a terminal interface only. We plan to build it in Java instead (JDK version chosen in Week 1, Maven recommended, PostgreSQL JDBC, jBCrypt, JUnit 5, draw.io), and add a Java desktop GUI (JavaFX recommended, or Swing) for the mid-project demo while keeping room for terminal menus. Confirm both changes with Sabrina Islam before implementation starts.
 
 ## Planned modules
 
@@ -27,6 +27,7 @@ Staff enter emergency priority levels manually. The software does not diagnose p
 - `docs/ARCHITECTURE.md` covers module layout, the 15 classes, service interfaces, Use Cases A/B/C, and role permissions.
 - `docs/DATABASE_DESIGN.md` covers planned PostgreSQL tables, constraints, and migration order.
 - `docs/WORK_DISTRIBUTION.md` covers track ownership, review rotation, and build order.
+- `docs/ROADMAP.md` splits the project in half and plans the first 50% (Weeks 1-7), including GUI work and the mid-project demo.
 - `docs/GIT_WORKFLOW.md` covers branches, commits, pull requests, and the project board.
 - `CONTRIBUTING.md` covers day-to-day team rules.
 
