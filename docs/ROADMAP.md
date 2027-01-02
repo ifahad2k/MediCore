@@ -1,119 +1,118 @@
 # 50% Roadmap (Mid-Project Review)
 
-This roadmap covers the first half of MediCore, aiming for a working terminal UI (TUI) version ready to show our teachers at the mid-project review. Instead of showing only diagrams and empty tables, every teammate shows real TUI screens connected to PostgreSQL, plus unit tests for their main rules.
+This document defines the first half of MediCore (50% milestone), targeting a working terminal UI (TUI) version backed by PostgreSQL with unit tests for the main rules in each module.
 
-This stays terminal-only (no JavaFX, no Swing, and no web portal), matching the terminal interface in the proposal PDF. Pick one Java TUI option together first: Lanterna (good for full-screen menus, forms, and tables), JLine 3, or plain `Scanner` with simple formatted tables. Keep all TUI code inside each module's `cli/` folder, separate from `service/`.
+The interface is terminal-only (no JavaFX, Swing, or web portal), matching the proposal PDF. The team selects one Java TUI option at startup: Lanterna, JLine 3, or plain `Scanner` with formatted tables. All terminal code stays inside each module's `cli/` folder, separate from `service/`.
 
-## How the work splits in half
+## Split of work
 
-First 50% (covered here):
-- Shared build setup, database connection helper, and base TUI shell with login and menu navigation
-- All four migration folders (`V01x` to `V04x`) and basic fictional seed data
-- Working first half of every module (M1 to M6) with TUI screens connected to PostgreSQL
+First 50% (covered by this document):
+- Build setup, database connection helper, and shared TUI shell with login and role-filtered menu routing
+- Migrations in `V01x` to `V04x` and basic fictional seed data
+- Core first half of Modules 1 to 6 with TUI screens connected to PostgreSQL
 - Unit tests for the main rules in each track
-- A live demo where all four members present their own working TUI screens
+- Mid-project demonstration covering all four tracks
 
 Second 50% (after the mid-project review):
-- Track A: editing/deactivating accounts, changing roles, basic admin summary reports reading totals from M1-M5, connecting the remaining screens
-- Track B: admit and discharge in one database transaction (prevent double-booking an occupied bed, free bed on discharge), patient edit screen, duplicate warnings, patient profile view
-- Track C: reschedule and cancel appointments, full visit history screen, prescriptions form, doctor option to request a lab test, patient booking menu
-- Track D: confirm and lock lab results, record full/partial payments with overpayment and negative checks, invoice status updates, receipt printing, summary totals for admin reports
-- Everyone: full-flow tests covering Use Cases A, B, and C, bug fixes, updated report and slides, final demo
+- Track A: account editing and deactivation, role changes, basic admin summary reports reading totals from M1-M5, and final screen routing
+- Track B: admit and discharge transactions (preventing double-booking of an occupied bed and releasing the bed on discharge), patient editing, duplicate warnings, and patient profile view
+- Track C: appointment rescheduling and cancellation, full visit history view, prescriptions, doctor lab-order requests, and patient booking menu
+- Track D: lab result confirmation and locking, full and partial payment recording with overpayment and negative-value checks, invoice status updates, receipt printing, and billing summary totals for admin reports
+- All tracks: integration tests for Use Cases A, B, and C, bug fixes, final report and slides, and final demonstration
 
-## TUI plan for the first half
+## TUI scope for the first half
 
-Keep the layout plain and similar across all screens (same table borders, prompt style, navigation keys, and back/exit options). Do not spend too long on colors or box art; teachers care that it works cleanly and saves data.
+Keep table layouts, prompts, navigation keys, and back/exit options uniform across modules. Focus on correct behavior and saving to PostgreSQL before terminal formatting tweaks.
 
-Track A builds one shared shell in `app/` and `common/ui/`:
-- Login prompt (username, masked or hidden password where supported, clear error message on bad login)
-- Main menu showing only the options allowed for the logged-in role
-- Simple screen interface so each track places its own TUI screens inside its own `cli/` folder
-- Shared helper for table printing, prompts, input validation errors, and confirmation messages
+Shared shell in `app/` and `common/ui/` (Track A):
+- Login prompt (username, masked or hidden password where supported, error message on failed login)
+- Main menu displaying only options allowed for the logged-in role
+- Shared screen interface so each track keeps its own screens inside `cli/`
+- Helpers for table output, input validation errors, and confirmation prompts
 
-Screens in `cli/` only call `service/` classes and never run SQL directly.
+Screens in `cli/` call `service/` classes only and do not run SQL directly.
 
-## First steps together
+## Initial setup tasks
 
-Before splitting off to code, do one quick call to:
-- Pick one JDK version, Maven, PostgreSQL driver, jBCrypt, JUnit 5, and the TUI library (Lanterna, JLine 3, or `Scanner`)
-- Message Sabrina Islam to confirm the C#/.NET to Java change
-- Turn on branch protection on `main` and `develop`
-- Agree on the shared service interfaces and `V01x` to `V04x` table fields
+Complete these before module implementation:
+- Agree on one JDK version, Maven, PostgreSQL JDBC driver, jBCrypt, JUnit 5, and the TUI library (Lanterna, JLine 3, or `Scanner`)
+- Confirm the C#/.NET to Java change with Sabrina Islam
+- Enable branch protection on `main` and `develop`
+- Confirm shared service interfaces and `V01x` to `V04x` table fields
 
-## Work for each contributor
+## Work by track
 
 ### Track A: Md Sameer Abdullah (240042107, @Sameer-Abdullah-1117)
 
-To build:
-- Maven (or Gradle) build file, `.env` loader, database connection helper, custom exceptions, and shared service interfaces
-- `V01x` tables and `01_access` fictional demo accounts (stored with BCrypt hashes)
+Work:
+- Maven (or Gradle) build file, `.env` loader, database connection helper, shared exceptions, and shared service interfaces
+- `V01x` tables and `01_access` fictional demo accounts with BCrypt password hashes
 - Login and permission check services
 - TUI login screen rejecting wrong passwords and inactive accounts
-- Main menu that changes options based on role, connected to each track's finished screens
-- Admin TUI screens to list accounts and create a new staff account
+- Role-filtered main menu connected to each track's screens
+- Admin TUI screens to list accounts and create a staff account
 - Tests for password hashing, login checks, and denied permissions
 
-To show in the demo:
-- Log in with a wrong password (blocked with clear error)
-- Log in as Admin, show the staff list table, and add a fictional user
-- Log in as a different role and show that admin options disappear and admin actions stay blocked in service code
+Mid-project review items:
+- Failed login with an invalid password
+- Admin account listing and creating a fictional staff account
+- Logging in as a non-admin role to show restricted menu options and blocked service calls
 
 ### Track B: Md Mustakim Mahfuj (240042155, @M-mahfuj321)
 
-To build:
+Work:
 - ER diagram draft in `docs/diagrams/`
-- `V02x` tables and `02_patient` fictional seeds (include a priority tie)
+- `V02x` tables and `02_patient` fictional seeds (including a priority tie case)
 - Patient model, repository, service, and `PatientLookupService` for Tracks C and D
-- TUI screens to register a patient, search/view patients, and check bed statuses (`AVAILABLE`, `OCCUPIED`, `MAINTENANCE`)
-- Emergency intake prompt where a nurse chooses the priority manually
-- Waiting queue table ordered by priority and then arrival time
-- Tests for invalid inputs, priority sorting, and ordering ties by arrival time
+- TUI screens for patient registration, search/view, and bed status (`AVAILABLE`, `OCCUPIED`, `MAINTENANCE`)
+- Emergency intake prompt where a nurse assigns priority manually
+- Waiting queue view ordered by priority and then arrival time
+- Tests for invalid inputs, priority sorting, and arrival-time ordering on ties
 
-To show in the demo:
-- Register a new fictional patient and find them in the search table
-- Show bed availability status table
-- Add an emergency case with the same priority as an existing waiting case and show the queue puts the earlier arrival first
+Mid-project review items:
+- Registering a fictional patient and locating the record through search
+- Displaying bed availability statuses
+- Adding an emergency case with the same priority as an existing case and verifying earlier arrival appears first
 
 ### Track C: Md. Rakibul Hasan Shuvo (240042108, @Rakib4266)
 
-To build:
+Work:
 - `V03x` tables and `03_clinical` fictional doctor, schedule, and appointment seeds
-- Doctor schedule view logic and appointment booking logic with overlap check
-- TUI screens for doctor schedules, booking an appointment (showing overlap error clearly), and listing/filtering appointments
-- Basic visit record screen linked to patient and appointment
-- Service rule stopping Receptionists from editing visit notes
-- Tests for overlapping times, touching boundaries, and blocked non-doctor edits
+- Doctor schedule lookup and appointment booking logic with overlap rejection
+- TUI screens for doctor schedules, booking an appointment, and listing/filtering appointments
+- Basic visit record entry linked to a patient and appointment
+- Service rule blocking non-doctors (such as Receptionists) from editing visit notes
+- Tests for overlapping slots, touching boundaries, and blocked non-doctor edits
 
-To show in the demo:
-- View a doctor's schedule and book a fictional patient
-- Try booking the exact same time slot again (rejected with readable message)
-- Save a basic visit note as Doctor, then show Receptionist is blocked from editing it
+Mid-project review items:
+- Viewing a doctor's schedule and booking a fictional patient
+- Attempting to book an overlapping slot and showing the rejection message
+- Saving a basic visit note as Doctor and confirming Receptionist edits are blocked
 
 ### Track D: Md. Fahad Rahman (240042123, @ifahad2k)
 
-To build:
+Work:
 - `V04x` tables and `04_lab_billing` fictional seeds (tests with fees, pending orders, sample invoice)
 - Lab test catalog view and lab order creation logic (`PENDING` status) linked to a visit record
-- TUI pending lab worklist table and enter-result prompt saving results to PostgreSQL
-- Basic itemized invoice view calculating totals and balance with `BigDecimal`
+- TUI pending lab worklist and result entry screen saving to PostgreSQL
+- Basic itemized invoice view computing totals and balance with `BigDecimal`
 - Tests for lab order status updates and invoice total math
 
-To show in the demo:
-- Open the pending lab worklist and enter a result for a waiting test order
-- Show an invoice with charges from a visit and lab test and show the total adds up accurately
-- Close and reopen the app to confirm the result and invoice stayed in PostgreSQL
+Mid-project review items:
+- Opening the pending lab worklist and recording a result for a pending order
+- Displaying an invoice with visit and lab charges and verifying accurate totals
+- Restarting the application to confirm results and invoices remain saved in PostgreSQL
 
-## Demo order in front of teachers (about 8-10 minutes)
+## Mid-project review sequence (8-10 minutes)
 
-1. Sameer (2 min): short intro, show TUI login failing on a bad password, then log in as Admin and show staff account list.
-2. Mustakim (2 min): log in as Receptionist/Nurse, register a patient, show beds, add an emergency case, show queue sorting.
-3. Rakibul (2 min): view doctor schedule, book an appointment, trigger an overlap rejection, log in as Doctor and save a basic visit note.
-4. Fahad (2 min): log in as Lab Tech and enter a result from the pending list, then log in as Cashier and show the itemized invoice total.
-5. Quick finish (1-2 min): restart the app to prove PostgreSQL saved the records, run JUnit tests, and briefly mention what is planned for the second half (admit/discharge, confirm/lock results, payments/receipts, prescriptions, admin reports, patient menu, full-flow tests).
+1. Sameer (2 min): login failure check, Admin login, and staff account list
+2. Mustakim (2 min): patient registration, bed status table, emergency intake, and sorted waiting queue
+3. Rakibul (2 min): doctor schedule, appointment booking, overlap rejection, and basic visit note
+4. Fahad (2 min): pending lab worklist, result entry, and itemized invoice total
+5. Closing (1-2 min): application restart showing saved PostgreSQL records, JUnit test run, and summary of second-half scope
 
-## Rules to keep us moving
+## Integration notes
 
-- Agree on the shared interfaces and database tables early so nobody waits on another person's code.
-- If another track's real service is not finished yet, test your screen and service with a simple fake object until Track A connects everything together.
-- Finish working TUI flows and tests before spending time on terminal colors or layout tweaks.
-- Merge small PRs into `develop` as each piece finishes using the review rotation in `docs/WORK_DISTRIBUTION.md`, then merge `develop` into `main` and tag `mid-review` once the demo run passes.
+- Finalize shared service interfaces and table definitions before parallel module work.
+- Use simple fake implementations of neighboring services in tests until Track A connects all modules in `app/`.
+- Merge completed tasks into `develop` via pull requests following the review rotation in `docs/WORK_DISTRIBUTION.md`, then merge `develop` into `main` and tag `mid-review` after review checks pass.
