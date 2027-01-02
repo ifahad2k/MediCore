@@ -2,8 +2,6 @@
 
 This document defines the first half of MediCore (50% milestone), targeting a working terminal UI (TUI) version backed by PostgreSQL with unit tests for the main rules in each module.
 
-The interface is terminal-only (no JavaFX, Swing, or web portal), matching the proposal PDF. The team selects one Java TUI option at startup: Lanterna, JLine 3, or plain `Scanner` with formatted tables. All terminal code stays inside each module's `cli/` folder, separate from `service/`.
-
 ## Split of work
 
 First 50% (covered by this document):
