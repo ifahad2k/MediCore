@@ -27,7 +27,7 @@ Staff enter emergency priority levels manually. The software does not diagnose p
 - `docs/ARCHITECTURE.md` covers module layout, the 15 classes, service interfaces, Use Cases A/B/C, and role permissions.
 - `docs/DATABASE_DESIGN.md` covers planned PostgreSQL tables, constraints, and migration order.
 - `docs/WORK_DISTRIBUTION.md` covers track ownership, review rotation, and build order.
-- `docs/ROADMAP.md` splits the project in half and plans the first 50% for this week, including GUI work and the demo.
+- `docs/ROADMAP.md` splits the project in half and plans the first 50%, including GUI work and the mid-project demo.
 - `docs/GIT_WORKFLOW.md` covers branches, commits, pull requests, and the project board.
 - `CONTRIBUTING.md` covers day-to-day team rules.
 

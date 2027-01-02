@@ -1,26 +1,26 @@
-# 50% Roadmap (This Week)
+# 50% Roadmap (Mid-Project Review)
 
-We want to finish the first half of MediCore this week so we have a working version ready to show our teachers. Instead of showing only diagrams and empty tables, every teammate will show real screens connected to PostgreSQL, plus unit tests for their main rules.
+This roadmap covers the first half of MediCore, aiming for a working version ready to show our teachers at the mid-project review. Instead of showing only diagrams and empty tables, every teammate shows real screens connected to PostgreSQL, plus unit tests for their main rules.
 
 One note about the interface: the proposal PDF planned a terminal menu only, while we plan to add a Java desktop GUI (JavaFX recommended, or Swing if the team wants fewer dependencies) so the demo is easier to see and walk through in class. This is still a desktop app, not a public web portal. Confirm the GUI choice (along with the C#/.NET to Java change) with Sabrina Islam first. Keep screen code separate from `service/` so business rules work the same regardless of UI library.
 
 ## How the work splits in half
 
-First 50% (this week):
+First 50% (covered here):
 - Shared build setup, database connection helper, and base GUI window with login and menu navigation
 - All four migration folders (`V01x` to `V04x`) and basic fictional seed data
 - Working first half of every module (M1 to M6) with screens connected to PostgreSQL
 - Unit tests for the main rules in each track
 - A live demo where all four members present their own working screens
 
-Second 50% (after this week):
+Second 50% (after the mid-project review):
 - Track A: editing/deactivating accounts, changing roles, basic admin summary reports reading totals from M1-M5, connecting the remaining screens
 - Track B: admit and discharge in one database transaction (prevent double-booking an occupied bed, free bed on discharge), patient edit screen, duplicate warnings, patient profile view
 - Track C: reschedule and cancel appointments, full visit history screen, prescriptions form, doctor button to request a lab test, patient booking screen
 - Track D: confirm and lock lab results, record full/partial payments with overpayment and negative checks, invoice status updates, receipt view, summary totals for admin reports
 - Everyone: full-flow tests covering Use Cases A, B, and C, bug fixes, updated report and slides, final demo
 
-## GUI plan for this week
+## GUI plan for the first half
 
 Keep the layout plain and similar across all screens (same colors, font, button positions, and table style). Do not spend too long making it fancy; teachers care that it works cleanly and saves data.
 
@@ -40,7 +40,7 @@ Before splitting off to code, do one quick call to:
 - Turn on branch protection on `main` and `develop`
 - Agree on the shared service interfaces and `V01x` to `V04x` table fields
 
-## Work for each contributor this week
+## Work for each contributor
 
 ### Track A: Md Sameer Abdullah (240042107, @Sameer-Abdullah-1117)
 
