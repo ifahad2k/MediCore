@@ -39,7 +39,7 @@ Version 1 covers the six core modules: patient registration, emergency cases and
 | Build | Maven recommended (add wrapper in Week 1) |
 | Database | PostgreSQL |
 | Database access | PostgreSQL JDBC with parameterized statements |
-| User interface | Pick JavaFX (recommended) or Swing desktop GUI in Week 1; keep terminal option if needed (confirm with supervisor) |
+| Terminal interface (TUI) | Pick JLine 3, Lanterna, or plain Scanner in Week 1 |
 | Password hashing | jBCrypt |
 | Tests | JUnit 5 |
 | Diagrams | draw.io |
@@ -67,4 +67,4 @@ This follows Proposal Section 12, with Tracks A-D (see `WORK_DISTRIBUTION.md`) w
 | Late schema or interface changes block other tracks | Freeze V01x-V04x tables and service interfaces early; review edits across tracks together |
 | Appointment, admission, or payment edge cases missed | Pair service checks with PostgreSQL constraints and unit tests |
 | Slow start in shared setup delays Tracks B-D | Track A shares interfaces early so other tracks can test against simple fakes |
-| Too much time spent on UI styling | Keep screens plain first; adjust styling only after core modules work |
+| Too much time spent on terminal formatting | Keep TUI menus and tables plain first; adjust formatting only after core modules work |
