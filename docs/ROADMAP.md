@@ -1,42 +1,42 @@
 # 50% Roadmap (Mid-Project Review)
 
-This roadmap covers the first half of MediCore, aiming for a working version ready to show our teachers at the mid-project review. Instead of showing only diagrams and empty tables, every teammate shows real screens connected to PostgreSQL, plus unit tests for their main rules.
+This roadmap covers the first half of MediCore, aiming for a working terminal UI (TUI) version ready to show our teachers at the mid-project review. Instead of showing only diagrams and empty tables, every teammate shows real TUI screens connected to PostgreSQL, plus unit tests for their main rules.
 
-One note about the interface: the proposal PDF planned a terminal menu only, while we plan to add a Java desktop GUI (JavaFX recommended, or Swing if the team wants fewer dependencies) so the demo is easier to see and walk through in class. This is still a desktop app, not a public web portal. Confirm the GUI choice (along with the C#/.NET to Java change) with Sabrina Islam first. Keep screen code separate from `service/` so business rules work the same regardless of UI library.
+This stays terminal-only (no JavaFX, no Swing, and no web portal), matching the terminal interface in the proposal PDF. Pick one Java TUI option together first: Lanterna (good for full-screen menus, forms, and tables), JLine 3, or plain `Scanner` with simple formatted tables. Keep all TUI code inside each module's `cli/` folder, separate from `service/`.
 
 ## How the work splits in half
 
 First 50% (covered here):
-- Shared build setup, database connection helper, and base GUI window with login and menu navigation
+- Shared build setup, database connection helper, and base TUI shell with login and menu navigation
 - All four migration folders (`V01x` to `V04x`) and basic fictional seed data
-- Working first half of every module (M1 to M6) with screens connected to PostgreSQL
+- Working first half of every module (M1 to M6) with TUI screens connected to PostgreSQL
 - Unit tests for the main rules in each track
-- A live demo where all four members present their own working screens
+- A live demo where all four members present their own working TUI screens
 
 Second 50% (after the mid-project review):
 - Track A: editing/deactivating accounts, changing roles, basic admin summary reports reading totals from M1-M5, connecting the remaining screens
 - Track B: admit and discharge in one database transaction (prevent double-booking an occupied bed, free bed on discharge), patient edit screen, duplicate warnings, patient profile view
-- Track C: reschedule and cancel appointments, full visit history screen, prescriptions form, doctor button to request a lab test, patient booking screen
-- Track D: confirm and lock lab results, record full/partial payments with overpayment and negative checks, invoice status updates, receipt view, summary totals for admin reports
+- Track C: reschedule and cancel appointments, full visit history screen, prescriptions form, doctor option to request a lab test, patient booking menu
+- Track D: confirm and lock lab results, record full/partial payments with overpayment and negative checks, invoice status updates, receipt printing, summary totals for admin reports
 - Everyone: full-flow tests covering Use Cases A, B, and C, bug fixes, updated report and slides, final demo
 
-## GUI plan for the first half
+## TUI plan for the first half
 
-Keep the layout plain and similar across all screens (same colors, font, button positions, and table style). Do not spend too long making it fancy; teachers care that it works cleanly and saves data.
+Keep the layout plain and similar across all screens (same table borders, prompt style, navigation keys, and back/exit options). Do not spend too long on colors or box art; teachers care that it works cleanly and saves data.
 
-Track A builds one shared shell window in `app/` and `common/ui/`:
-- Login screen (username, password, readable error message on bad login)
-- Main window with a side menu showing only the buttons for the logged-in role
-- Content area where each track places its own screen panel/view
-- Shared helper for alert dialogs and input error labels
+Track A builds one shared shell in `app/` and `common/ui/`:
+- Login prompt (username, masked or hidden password where supported, clear error message on bad login)
+- Main menu showing only the options allowed for the logged-in role
+- Simple screen interface so each track places its own TUI screens inside its own `cli/` folder
+- Shared helper for table printing, prompts, input validation errors, and confirmation messages
 
-For the folder layout, keep existing `cli/` folders if we keep a quick terminal mode, or add a `gui/` subfolder inside each module once the team picks JavaFX or Swing. Either way, screens only call `service/` classes and never run SQL directly.
+Screens in `cli/` only call `service/` classes and never run SQL directly.
 
 ## First steps together
 
 Before splitting off to code, do one quick call to:
-- Pick one JDK version, Maven, PostgreSQL driver, jBCrypt, JUnit 5, and JavaFX vs Swing
-- Message Sabrina Islam to confirm Java and the desktop GUI
+- Pick one JDK version, Maven, PostgreSQL driver, jBCrypt, JUnit 5, and the TUI library (Lanterna, JLine 3, or `Scanner`)
+- Message Sabrina Islam to confirm the C#/.NET to Java change
 - Turn on branch protection on `main` and `develop`
 - Agree on the shared service interfaces and `V01x` to `V04x` table fields
 
@@ -48,15 +48,15 @@ To build:
 - Maven (or Gradle) build file, `.env` loader, database connection helper, custom exceptions, and shared service interfaces
 - `V01x` tables and `01_access` fictional demo accounts (stored with BCrypt hashes)
 - Login and permission check services
-- GUI login screen rejecting wrong passwords and inactive accounts
-- Main window with a side menu that changes by role, connected to each track's finished views
-- Admin screens to list accounts and create a new staff account
+- TUI login screen rejecting wrong passwords and inactive accounts
+- Main menu that changes options based on role, connected to each track's finished screens
+- Admin TUI screens to list accounts and create a new staff account
 - Tests for password hashing, login checks, and denied permissions
 
 To show in the demo:
 - Log in with a wrong password (blocked with clear error)
-- Log in as Admin, show the staff list, and add a fictional user
-- Log in as a different role and show that admin buttons disappear and admin actions stay blocked in service code
+- Log in as Admin, show the staff list table, and add a fictional user
+- Log in as a different role and show that admin options disappear and admin actions stay blocked in service code
 
 ### Track B: Md Mustakim Mahfuj (240042155, @M-mahfuj321)
 
@@ -64,14 +64,14 @@ To build:
 - ER diagram draft in `docs/diagrams/`
 - `V02x` tables and `02_patient` fictional seeds (include a priority tie)
 - Patient model, repository, service, and `PatientLookupService` for Tracks C and D
-- GUI screens to register a patient, search/view patients, and check bed statuses (`AVAILABLE`, `OCCUPIED`, `MAINTENANCE`)
-- Emergency intake form where a nurse chooses the priority manually
-- Waiting queue screen ordered by priority and then arrival time
+- TUI screens to register a patient, search/view patients, and check bed statuses (`AVAILABLE`, `OCCUPIED`, `MAINTENANCE`)
+- Emergency intake prompt where a nurse chooses the priority manually
+- Waiting queue table ordered by priority and then arrival time
 - Tests for invalid inputs, priority sorting, and ordering ties by arrival time
 
 To show in the demo:
 - Register a new fictional patient and find them in the search table
-- Show bed availability status list
+- Show bed availability status table
 - Add an emergency case with the same priority as an existing waiting case and show the queue puts the earlier arrival first
 
 ### Track C: Md. Rakibul Hasan Shuvo (240042108, @Rakib4266)
@@ -79,7 +79,7 @@ To show in the demo:
 To build:
 - `V03x` tables and `03_clinical` fictional doctor, schedule, and appointment seeds
 - Doctor schedule view logic and appointment booking logic with overlap check
-- GUI screens for doctor schedules, booking an appointment (showing overlap error live), and listing/filtering appointments
+- TUI screens for doctor schedules, booking an appointment (showing overlap error clearly), and listing/filtering appointments
 - Basic visit record screen linked to patient and appointment
 - Service rule stopping Receptionists from editing visit notes
 - Tests for overlapping times, touching boundaries, and blocked non-doctor edits
@@ -94,7 +94,7 @@ To show in the demo:
 To build:
 - `V04x` tables and `04_lab_billing` fictional seeds (tests with fees, pending orders, sample invoice)
 - Lab test catalog view and lab order creation logic (`PENDING` status) linked to a visit record
-- GUI pending lab worklist table and enter-result form saving results to PostgreSQL
+- TUI pending lab worklist table and enter-result prompt saving results to PostgreSQL
 - Basic itemized invoice view calculating totals and balance with `BigDecimal`
 - Tests for lab order status updates and invoice total math
 
@@ -105,7 +105,7 @@ To show in the demo:
 
 ## Demo order in front of teachers (about 8-10 minutes)
 
-1. Sameer (2 min): short intro, show login screen failing on a bad password, then log in as Admin and show staff account list.
+1. Sameer (2 min): short intro, show TUI login failing on a bad password, then log in as Admin and show staff account list.
 2. Mustakim (2 min): log in as Receptionist/Nurse, register a patient, show beds, add an emergency case, show queue sorting.
 3. Rakibul (2 min): view doctor schedule, book an appointment, trigger an overlap rejection, log in as Doctor and save a basic visit note.
 4. Fahad (2 min): log in as Lab Tech and enter a result from the pending list, then log in as Cashier and show the itemized invoice total.
@@ -115,5 +115,5 @@ To show in the demo:
 
 - Agree on the shared interfaces and database tables early so nobody waits on another person's code.
 - If another track's real service is not finished yet, test your screen and service with a simple fake object until Track A connects everything together.
-- Finish working screens and tests before spending time on styling or icons.
+- Finish working TUI flows and tests before spending time on terminal colors or layout tweaks.
 - Merge small PRs into `develop` as each piece finishes using the review rotation in `docs/WORK_DISTRIBUTION.md`, then merge `develop` into `main` and tag `mid-review` once the demo run passes.
